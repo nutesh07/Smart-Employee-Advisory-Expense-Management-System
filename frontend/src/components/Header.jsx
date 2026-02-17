@@ -1,11 +1,11 @@
-import { Bell, User, LogOut, Settings, ChevronDown, Sun, Moon } from 'lucide-react';
+import { Bell, User, LogOut, Settings, ChevronDown, Sun, Moon, Menu } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 
-const Header = () => {
+const Header = ({ onMenuClick }) => {
     const { logout, token, user } = useAuth();
     const { isDark, toggleTheme } = useTheme();
     const navigate = useNavigate();
@@ -72,23 +72,31 @@ const Header = () => {
 
     return (
         <header className="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
                 <div className="flex justify-between items-center h-16">
-                    <div className="flex items-center">
+                    <div className="flex items-center gap-3">
+                        {/* Hamburger menu for mobile */}
+                        <button
+                            onClick={onMenuClick}
+                            className="lg:hidden p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700"
+                        >
+                            <Menu className="h-6 w-6" />
+                        </button>
+                        
                         <div className="flex-shrink-0">
-                            <div className="flex items-center space-x-3">
+                            <div className="flex items-center space-x-2 sm:space-x-3">
                                 <div className="h-8 w-8 bg-blue-600 rounded-lg flex items-center justify-center">
                                     <span className="text-white font-bold text-sm">S</span>
                                 </div>
-                                <div>
-                                    <p className="text-lg font-medium text-gray-900 dark:text-white">
+                                <div className="hidden sm:block">
+                                    <p className="text-base sm:text-lg font-medium text-gray-900 dark:text-white">
                                         Hello, {user?.bankName || user?.name || 'User'}
                                     </p>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div className="flex items-center space-x-4">
+                    <div className="flex items-center space-x-2 sm:space-x-4">
                         <button
                             onClick={toggleTheme}
                             className="p-2 rounded-full text-gray-400 dark:text-gray-300 hover:text-gray-500 dark:hover:text-gray-100 focus:outline-none"
@@ -152,7 +160,7 @@ const Header = () => {
                                         <User className="h-5 w-5" />
                                     )}
                                 </div>
-                                <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                                <span className="text-sm font-medium text-gray-700 dark:text-gray-300 hidden sm:inline">
                                     {user?.name || 'User'}
                                 </span>
                                 <ChevronDown className="h-4 w-4 text-gray-500 dark:text-gray-400" />

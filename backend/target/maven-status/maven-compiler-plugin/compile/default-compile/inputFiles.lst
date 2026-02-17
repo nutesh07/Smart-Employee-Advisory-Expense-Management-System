@@ -16,10 +16,12 @@ D:\cadccc\smart (2)\smart\backend\src\main\java\com\smart\app\controller\auth\Au
 D:\cadccc\smart (2)\smart\backend\src\main\java\com\smart\app\controller\auth\AuthenticationResponse.java
 D:\cadccc\smart (2)\smart\backend\src\main\java\com\smart\app\controller\auth\BankRegisterRequest.java
 D:\cadccc\smart (2)\smart\backend\src\main\java\com\smart\app\controller\auth\ForgotPasswordRequest.java
+D:\cadccc\smart (2)\smart\backend\src\main\java\com\smart\app\controller\auth\GoogleSignInRequest.java
 D:\cadccc\smart (2)\smart\backend\src\main\java\com\smart\app\controller\auth\RegisterRequest.java
 D:\cadccc\smart (2)\smart\backend\src\main\java\com\smart\app\controller\auth\ResetPasswordRequest.java
 D:\cadccc\smart (2)\smart\backend\src\main\java\com\smart\app\controller\auth\SecurityAnswerRequest.java
 D:\cadccc\smart (2)\smart\backend\src\main\java\com\smart\app\controller\BankAgentController.java
+D:\cadccc\smart (2)\smart\backend\src\main\java\com\smart\app\controller\BankController.java
 D:\cadccc\smart (2)\smart\backend\src\main\java\com\smart\app\controller\BankRecommendationController.java
 D:\cadccc\smart (2)\smart\backend\src\main\java\com\smart\app\controller\ContactController.java
 D:\cadccc\smart (2)\smart\backend\src\main\java\com\smart\app\controller\DebugController.java
@@ -67,6 +69,7 @@ D:\cadccc\smart (2)\smart\backend\src\main\java\com\smart\app\repository\UserSes
 D:\cadccc\smart (2)\smart\backend\src\main\java\com\smart\app\service\AuthenticationService.java
 D:\cadccc\smart (2)\smart\backend\src\main\java\com\smart\app\service\DocumentService.java
 D:\cadccc\smart (2)\smart\backend\src\main\java\com\smart\app\service\ExpenseService.java
+D:\cadccc\smart (2)\smart\backend\src\main\java\com\smart\app\service\ExternalBankAdvisoryService.java
 D:\cadccc\smart (2)\smart\backend\src\main\java\com\smart\app\service\GovernmentDocumentService.java
 D:\cadccc\smart (2)\smart\backend\src\main\java\com\smart\app\service\IFSCVerificationService.java
 D:\cadccc\smart (2)\smart\backend\src\main\java\com\smart\app\service\SessionService.java

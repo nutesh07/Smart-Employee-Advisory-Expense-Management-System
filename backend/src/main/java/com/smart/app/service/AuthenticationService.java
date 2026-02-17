@@ -5,6 +5,7 @@ import com.smart.app.controller.auth.AuthenticationRequest;
 import com.smart.app.controller.auth.AuthenticationResponse;
 import com.smart.app.controller.auth.RegisterRequest;
 import com.smart.app.controller.auth.BankRegisterRequest;
+import com.smart.app.controller.auth.GoogleSignInRequest;
 import com.smart.app.model.*;
 import com.smart.app.repository.*;
 import com.smart.app.service.IFSCVerificationService;
@@ -103,6 +104,52 @@ public class AuthenticationService {
         
         // Process any pending splits for this email
         processPendingSplits(user);
+        
+        var jwtToken = jwtService.generateToken(user);
+        return AuthenticationResponse.builder()
+                .token(jwtToken)
+                .build();
+    }
+
+    @Transactional
+    public AuthenticationResponse googleSignIn(GoogleSignInRequest request) {
+        // Check if user exists
+        var existingUser = repository.findByEmail(request.getEmail());
+        
+        User user;
+        if (existingUser.isPresent()) {
+            user = existingUser.get();
+            // Update Google ID and photo if not set
+            if (user.getGoogleId() == null) {
+                user.setGoogleId(request.getGoogleId());
+            }
+            if (user.getPhotoUrl() == null && request.getPhotoUrl() != null) {
+                user.setPhotoUrl(request.getPhotoUrl());
+            }
+            repository.save(user);
+        } else {
+            // Create new user with Google Sign-In
+            user = User.builder()
+                    .name(request.getName())
+                    .email(request.getEmail())
+                    .googleId(request.getGoogleId())
+                    .photoUrl(request.getPhotoUrl())
+                    .password(passwordEncoder.encode(java.util.UUID.randomUUID().toString())) // Random password
+                    .role(Role.USER)
+                    .createdAt(java.time.LocalDateTime.now())
+                    .build();
+            repository.save(user);
+            
+            // Create sample documents
+            try {
+                documentService.createSampleDocuments(user);
+            } catch (Exception e) {
+                System.err.println("Failed to create sample documents: " + e.getMessage());
+            }
+            
+            // Process pending splits
+            processPendingSplits(user);
+        }
         
         var jwtToken = jwtService.generateToken(user);
         return AuthenticationResponse.builder()

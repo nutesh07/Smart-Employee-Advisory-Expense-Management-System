@@ -10,6 +10,7 @@ com\smart\app\controller\auth\AuthenticationResponse$AuthenticationResponseBuild
 com\smart\app\model\Budget.class
 com\smart\app\model\Payment.class
 com\smart\app\model\User.class
+com\smart\app\controller\auth\GoogleSignInRequest$GoogleSignInRequestBuilder.class
 com\smart\app\repository\UserRepository.class
 com\smart\app\model\Settlement.class
 com\smart\app\config\RazorpayConfig.class
@@ -30,6 +31,7 @@ com\smart\app\config\CorsConfig.class
 com\smart\app\service\ExpenseService.class
 com\smart\app\model\SplitParticipant.class
 com\smart\app\model\FAQ$FAQBuilder.class
+com\smart\app\controller\BankController.class
 com\smart\app\controller\ContactController.class
 com\smart\app\repository\SettlementRepository.class
 com\smart\app\model\SplitShare$SplitShareBuilder.class
@@ -79,6 +81,7 @@ com\smart\app\model\Payment$PaymentMethod.class
 com\smart\app\model\Subscription.class
 com\smart\app\controller\UserController.class
 com\smart\app\model\Advisory.class
+com\smart\app\controller\auth\GoogleSignInRequest.class
 com\smart\app\model\Expense.class
 com\smart\app\config\DatabaseInitializer.class
 com\smart\app\controller\BankAgentController.class

@@ -3,13 +3,18 @@ import { Calendar, TrendingUp, AlertCircle, DollarSign, Film, Utensils, Send, Pl
 import { useAuth } from '../contexts/AuthContext';
 import axios from 'axios';
 import AdminDashboard from './admin/AdminDashboard';
+import BankDashboard from './bank/BankDashboard';
 
 const Dashboard = () => {
     const { user } = useAuth();
     
-    // Role-based admin dashboard
+    // Role-based dashboards
     if (user?.role === 'ADMIN') {
         return <AdminDashboard />;
+    }
+    
+    if (user?.role === 'BANK') {
+        return <BankDashboard />;
     }
     const [date, setDate] = useState(new Date().toISOString().split('T')[0]);
     const [expenses, setExpenses] = useState([]);

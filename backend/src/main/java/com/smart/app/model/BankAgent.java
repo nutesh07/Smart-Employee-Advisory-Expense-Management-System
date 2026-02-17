@@ -22,6 +22,7 @@ public class BankAgent {
     private String contactNumber;
     private String email;
     private String specialization;
+    private String location;
     private Double rating;
     private Boolean isActive;
 }

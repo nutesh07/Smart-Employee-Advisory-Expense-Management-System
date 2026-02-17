@@ -125,6 +125,27 @@ public class AuthenticationController {
         }
     }
 
+    @PostMapping("/google-signin")
+    public ResponseEntity<AuthenticationResponse> googleSignIn(
+            @RequestBody GoogleSignInRequest request,
+            HttpServletRequest httpRequest) {
+        var response = service.googleSignIn(request);
+        
+        // Create session
+        var user = service.getUserByEmail(request.getEmail());
+        String sessionId = sessionService.createSession(
+            user, 
+            getClientIpAddress(httpRequest), 
+            httpRequest.getHeader("User-Agent")
+        );
+        
+        // Add session ID to response
+        return ResponseEntity.ok(AuthenticationResponse.builder()
+                .token(response.getToken())
+                .sessionId(sessionId)
+                .build());
+    }
+
     private String getClientIpAddress(HttpServletRequest request) {
         String xForwardedFor = request.getHeader("X-Forwarded-For");
         if (xForwardedFor != null && !xForwardedFor.isEmpty()) {

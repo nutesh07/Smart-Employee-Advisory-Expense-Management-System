@@ -28,6 +28,8 @@ public class User implements UserDetails {
     private String name;
     private String bankName; // For BANK role
     private String ifscCode;
+    private String googleId; // For Google Sign-In
+    private String photoUrl; // For Google profile photo
 
     @Column(unique = true, nullable = false)
     private String email;
